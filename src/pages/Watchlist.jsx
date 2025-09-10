@@ -6,6 +6,7 @@ function Watchlist() {
   const [watchlist, setWatchlist] = useState([]);
 
   useEffect(() => {
+    //localstorage
     const saved = JSON.parse(localStorage.getItem("watchlist")) || [];
     setWatchlist(saved);
   }, []);

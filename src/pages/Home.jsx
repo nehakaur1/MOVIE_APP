@@ -54,7 +54,7 @@ function Home() {
   // Fetch next page when page state changes
   useEffect(() => {
     if (page > 1) fetchMovies(query, page);
-    // eslint-disable-next-line
+  
   }, [page]);
 
   // Add movie to watchlist
