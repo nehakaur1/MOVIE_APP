@@ -17,36 +17,74 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 40px;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(6px);
+  padding: 18px 50px;
+  background: linear-gradient(90deg, #f39c12, #ff4b2b, #8e44ad);
+  background-size: 300% 300%;
+  animation: gradientBG 8s ease infinite;
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* Logo */
 .logo {
-  font-size: 1.8rem;
-  color: #f39c12;
+  font-size: 2rem;
   font-weight: bold;
+  background: linear-gradient(45deg, #44423f, #0e1011);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* Nav Links */
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 25px;
+  gap: 30px;
 }
 
 .nav-links a {
+  position: relative;
   text-decoration: none;
-  color: #fff;
+  color: #192697;
   font-weight: 500;
-  transition: color 0.3s;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background:#141412;
+  transition: width 0.3s ease;
 }
 
 .nav-links a:hover {
-  color: #f39c12;
+  color: #141412;
 }
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
 
 /* Container */
 .container {
